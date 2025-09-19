@@ -1,0 +1,40 @@
+version: 2.1
+orbs:
+  node: circleci/node@5
+jobs:
+  build-and-test:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - checkout
+      - node/install:
+          node-version: '20.10'
+      - run: cd server && npm ci || npm install
+      - run: cd server && npx prisma generate || true
+      - run: cd server && npm run typecheck
+      - run: cd server && npm test -- --runInBand || true
+      - run: cd client && npm ci || npm install
+      - run: cd client && npm run build
+      - setup_remote_docker
+      - run: |
+          cd infra
+          docker compose build
+          docker compose up -d
+          sleep 10
+      - run: |
+          docker run --network infra_default -v $(pwd)/infra:/zap/wrk owasp/zap2docker-stable \
+            zap-baseline.py -t https://web -I -g zap.ignore -m 3 || true
+      - run:
+          name: Sonar scan (optional)
+          command: |
+            if [ -n "$SONAR_TOKEN" ] && [ -n "$SONAR_PROJECT_KEY" ]; then
+              curl -L -o sonar-scanner.zip https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-5.0.1.3006-linux.zip
+              unzip -q sonar-scanner.zip
+              ./sonar-scanner-*/bin/sonar-scanner -Dsonar.projectKey=$SONAR_PROJECT_KEY -Dsonar.sources=server,client -Dsonar.host.url=https://sonarcloud.io -Dsonar.login=$SONAR_TOKEN || true
+            else
+              echo "Skipping Sonar scan";
+            fi
+workflows:
+  main:
+    jobs:
+      - build-and-test

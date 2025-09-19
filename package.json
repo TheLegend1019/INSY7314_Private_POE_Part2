@@ -1,0 +1,19 @@
+{
+  "name": "secure-payments-portal",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "mkcert": "bash infra/mkcert.sh",
+    "compose:up": "cd infra && docker compose up -d --build",
+    "compose:down": "cd infra && docker compose down",
+    "dev": "npm run mkcert && npm run compose:up",
+    "build": "cd server && npm run build && cd ../client && npm run build",
+    "start": "npm run compose:up",
+    "test": "cd server && npm test",
+    "e2e": "npx playwright test",
+    "zap": "docker run --network host -v $PWD/infra:/zap/wrk owasp/zap2docker-stable zap-baseline.py -t https://localhost -I -g zap.ignore -m 3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.45.0"
+  }
+}

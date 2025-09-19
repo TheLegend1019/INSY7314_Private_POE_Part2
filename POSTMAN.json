@@ -1,0 +1,15 @@
+{
+  "info": { "name": "Secure Payments API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "item": [
+    { "name": "Login", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": { "raw": "{{base}}/api/auth/login", "host": ["{{base}}"], "path": ["api", "auth", "login"] }, "body": { "mode": "raw", "raw": "{\n  \"username\": \"customer1\",\n  \"password\": \"StrongP@ssw0rd!\"\n}" } } },
+    { "name": "Refresh", "request": { "method": "POST", "url": { "raw": "{{base}}/api/auth/refresh", "host": ["{{base}}"], "path": ["api", "auth", "refresh"] } } },
+    { "name": "Create Payment", "request": { "method": "POST", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"},{"key":"Content-Type","value":"application/json"}], "url": { "raw": "{{base}}/api/payments", "host": ["{{base}}"], "path": ["api", "payments"] }, "body": { "mode": "raw", "raw": "{\n  \"beneficiaryName\": \"John Doe\",\n  \"accountNumber\": \"GB29NWBK60161331926819\",\n  \"swift\": \"NWBKGB2L\",\n  \"bankName\": \"NatWest\",\n  \"amount\": \"100.00\",\n  \"currency\": \"GBP\",\n  \"reference\": \"Invoice 123\",\n  \"customerId\": 1\n}" } } },
+    { "name": "My Payments", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"}], "url": { "raw": "{{base}}/api/payments/my", "host": ["{{base}}"], "path": ["api", "payments", "my"] } } },
+    { "name": "Pending Payments (EMPLOYEE)", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"}], "url": { "raw": "{{base}}/api/payments/pending", "host": ["{{base}}"], "path": ["api", "payments", "pending"] } } },
+    { "name": "Approve Payment (EMPLOYEE)", "request": { "method": "POST", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"}], "url": { "raw": "{{base}}/api/payments/1/approve", "host": ["{{base}}"], "path": ["api", "payments", "1", "approve"] } } },
+    { "name": "Reject Payment (EMPLOYEE)", "request": { "method": "POST", "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"},{"key":"Content-Type","value":"application/json"}], "url": { "raw": "{{base}}/api/payments/1/reject", "host": ["{{base}}"], "path": ["api", "payments", "1", "reject"] }, "body": { "mode": "raw", "raw": "{\n  \"reason\": \"Compliance failed\"\n}" } } },
+    { "name": "Logout", "request": { "method": "POST", "url": { "raw": "{{base}}/api/auth/logout", "host": ["{{base}}"], "path": ["api", "auth", "logout"] } } },
+    { "name": "Healthz", "request": { "method": "GET", "url": { "raw": "{{base}}/health/healthz", "host": ["{{base}}"], "path": ["health", "healthz"] } } }
+  ],
+  "variable": [ { "key": "base", "value": "https://localhost" } ]
+}

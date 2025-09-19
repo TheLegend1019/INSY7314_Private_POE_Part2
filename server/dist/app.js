@@ -1,0 +1,33 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+require("dotenv/config");
+const express_1 = __importDefault(require("express"));
+const cookie_parser_1 = __importDefault(require("cookie-parser"));
+const security_1 = require("./middleware/security");
+const logging_1 = require("./middleware/logging");
+const health_1 = __importDefault(require("./routes/health"));
+const auth_1 = __importDefault(require("./routes/auth"));
+const payments_1 = __importDefault(require("./routes/payments"));
+const errors_1 = require("./middleware/errors");
+const app = (0, express_1.default)();
+app.set('trust proxy', 1);
+app.use(logging_1.requestId);
+app.use(logging_1.logRequests);
+app.use(security_1.helmetMiddleware);
+app.use(security_1.permissionsPolicy);
+app.use(security_1.corsMiddleware);
+app.use(security_1.hppMiddleware);
+app.use(security_1.rateLimiter);
+app.use(security_1.slowDowner);
+app.use(security_1.enforceHttps);
+app.use(express_1.default.json({ limit: '100kb' }));
+app.use((0, cookie_parser_1.default)());
+app.use('/', health_1.default);
+app.use('/api/auth', auth_1.default);
+app.use('/api/payments', payments_1.default);
+// Final error handler
+app.use(errors_1.errorHandler);
+exports.default = app;

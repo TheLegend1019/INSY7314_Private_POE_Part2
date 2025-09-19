@@ -1,0 +1,2 @@
+# Example ignores for ZAP baseline (adjust as needed)
+#- ignore: 10054  # X-Content-Type-Options Header Missing (handled by helmet/nginx)
