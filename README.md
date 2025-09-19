@@ -48,3 +48,18 @@ Security notes
 
 Demo script
 - See OBS_DEMO.md for a narrated flow to showcase security headers, rate limiting, auth, and review queue.
+
+
+Deploy on Render (Docker Compose)
+- Use infra/docker-compose.render.yml which is production-oriented for Render:
+  - No Postgres container; point DATABASE_URL to your Render Managed PostgreSQL.
+  - TLS is terminated by Render; nginx listens on $PORT inside the container.
+  - Client is built with VITE_API_URL=/api and proxied via nginx to the API.
+- Required environment variables (set in Render dashboard or CI):
+  - DATABASE_URL: postgres connection string
+  - JWT_SECRET: strong secret for signing tokens
+  - CORS_ORIGIN: your public origin(s), e.g. https://your-app.onrender.com or custom domain (comma-separated for multiple)
+- Local test of the Render compose:
+  - cd infra
+  - PORT=8080 docker compose -f docker-compose.render.yml up --build
+  - Visit http://localhost:8080

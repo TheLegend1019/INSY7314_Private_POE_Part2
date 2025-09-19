@@ -1,0 +1,48 @@
+version: '3.8'
+
+# Production-oriented compose for Render
+# - No database container; use Render Managed PostgreSQL and set DATABASE_URL
+# - TLS is terminated by Render; nginx listens on $PORT inside the container
+# - Client talks to the API via relative path /api to avoid CORS
+
+services:
+  server:
+    build: ../server
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: ${DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      # Comma-separated list; include your Render domain, e.g. https://your-service.onrender.com
+      CORS_ORIGIN: ${CORS_ORIGIN}
+    command: sh -c "npx prisma migrate deploy && node dist/server.js"
+    depends_on:
+      - client
+
+  client:
+    build:
+      context: ../client
+      args:
+        # Compile-time value consumed by Vite (client/src/api.ts)
+        VITE_API_URL: /api
+    environment:
+      NODE_ENV: production
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.nginx
+    depends_on:
+      - server
+      - client
+    environment:
+      # For local testing you can override this, e.g. PORT=8080
+      PORT: ${PORT:-8080}
+    # For local testing, expose ${PORT} on the host
+    ports:
+      - "${PORT:-8080}:${PORT:-8080}"
+    volumes:
+      # Render variant of the nginx config (no TLS) templated with $PORT
+      - ./nginx.render.conf:/etc/nginx/nginx.conf.template:ro
+    command: >-
+      sh -c "envsubst '$$PORT' < /etc/nginx/nginx.conf.template > /etc/nginx/nginx.conf
+      && nginx -g 'daemon off;'"
