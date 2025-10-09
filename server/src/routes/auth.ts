@@ -3,8 +3,7 @@ import { PrismaClient } from '@prisma/client';
 import { verifyPassword } from '../utils/bcrypt';
 import { generateJti, signAccessToken, signRefreshToken, verifyToken } from '../utils/jwt';
 import { validateLogin } from '../middleware/inputValidator';
-import { loginRateLimiter } from '../middleware/security';
-import { logger } from '../middleware/logging';
+import { loginRateLimit } from '../middleware/loginRateLimit';
 
 const prisma = new PrismaClient();
 const router = Router();
@@ -19,7 +18,7 @@ function refreshCookieOptions() {
   };
 }
 
-router.post('/login', loginRateLimiter, validateLogin, async (req, res) => {
+router.post('/login', loginRateLimit, validateLogin, async (req, res) => {
   const { username, password } = req.body;
   const user = await prisma.user.findUnique({ where: { username } });
   if (!user) return res.status(401).json({ error: 'Invalid credentials' });
@@ -31,7 +30,6 @@ router.post('/login', loginRateLimiter, validateLogin, async (req, res) => {
   const jti = generateJti();
   const refresh = signRefreshToken({ sub: String(user.id), role: user.role, jti, ...context }, '7d');
   res.cookie('refresh_token', refresh, refreshCookieOptions());
-  logger.info({ event: 'login', userId: user.id, username: user.username, ip: req.ip }, 'user login');
   res.json({ accessToken: access });
 });
 
@@ -55,7 +53,6 @@ router.post('/refresh', async (req, res) => {
 
 router.post('/logout', (req, res) => {
   res.clearCookie('refresh_token', { path: '/api/auth/refresh' });
-  logger.info({ event: 'logout', ip: req.ip, ua: req.headers['user-agent'] }, 'user logout');
   res.status(204).send();
 });
 

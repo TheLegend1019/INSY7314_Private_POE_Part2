@@ -1,5 +1,7 @@
 # INSY7314_POE_Part2 – Secure Payments Portal (Part 2)
 
+**Marker note (Part 2): Please ignore the legacy `frontend/` and `backend/` folders — assessment scope is the secure API + infra documented here.**
+
 This repository implements a secure international payments portal with a hardened backend (Express + Prisma + Postgres), a minimal SPA client (Vite + React), an nginx reverse proxy with TLS/HSTS, and CI security checks. It aligns with the Part 2 POE rubric: security controls, input validation, authentication/session management, infra-as-code, testing (unit/integration/E2E), and documentation.
 
 What’s included
@@ -50,6 +52,13 @@ Demo script
 - See OBS_DEMO.md for a narrated flow to showcase security headers, rate limiting, auth, and review queue.
 
 
+Build the report (LaTeX)
+- A simple LaTeX document lives at report.tex. To build report.pdf:
+  - If you have a LaTeX toolchain locally: make pdf
+  - Or, with Docker running: make docker-pdf (will use a texlive container)
+  - In GitHub: a workflow at .github/workflows/latex.yml builds report.pdf on push and uploads it as an artifact
+
+
 Deploy on Render (Docker Compose)
 - Use infra/docker-compose.render.yml which is production-oriented for Render:
   - No Postgres container; point DATABASE_URL to your Render Managed PostgreSQL.
@@ -63,3 +72,19 @@ Deploy on Render (Docker Compose)
   - cd infra
   - PORT=8080 docker compose -f docker-compose.render.yml up --build
   - Visit http://localhost:8080
+
+Railway deployment
+- A Railway-friendly single-container image is provided:
+  - Dockerfile: infra/Dockerfile.railway
+  - Nginx config template: infra/nginx.railway.conf.template (listens on $PORT)
+  - Startup script: infra/start-railway.sh (runs Prisma migrations, starts API and Nginx)
+  - Optional config file: railway.toml (points Railway at the Dockerfile)
+- Steps:
+  1) Create a new project on Railway from this repo
+  2) Add a PostgreSQL database (Railway plugin). DATABASE_URL will be injected
+  3) Configure deployment to use Dockerfile and select infra/Dockerfile.railway as the path
+  4) Set service variables:
+     - JWT_SECRET = a strong secret
+     - CORS_ORIGIN = your Railway domain (e.g., https://<service>.up.railway.app)
+     - DATABASE_URL = use the value from the PostgreSQL plugin (if not injected automatically)
+  5) Deploy and open the app. Health check is available at /health

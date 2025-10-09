@@ -1,9 +1,9 @@
 import React from 'react';
 export function SSLBadge() {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+    <div className="badge badge-ghost gap-2">
       <span role="img" aria-label="lock">🔒</span>
-      <span>SSL enabled. Always use https://localhost</span>
+      Secure SSL
     </div>
   );
 }

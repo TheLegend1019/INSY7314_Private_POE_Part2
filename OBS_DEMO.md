@@ -9,4 +9,3 @@
 7. Trigger rate limit by rapid requests to /health; show 429.
 8. Run tests in server (Jest) and show passing results.
 9. Show CircleCI pipeline view.
-10. Login as employee1 and open Review Payments; approve a pending item and show status update in customer’s My Payments.

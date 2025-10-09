@@ -1,0 +1,105 @@
+\documentclass[12pt]{report}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes,fit}
+\geometry{a4paper, margin=1in}
+
+\title{INSY7314 POE -- Part 2 \\ \large Executive Report: Secure Payment Gateways and Controls}
+\author{Ananta Reddy}
+\date{2025}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This executive report summarises the secure design of an international payment portal in accessible language for non-developers, while retaining academic rigour. It outlines how the system works, key risks, the controls in place (mapped to PCI DSS 4.0), how security is measured, and how incidents are handled.
+\end{abstract}
+
+\tableofcontents
+
+\chapter{Overview}
+The solution enables customers to pay online via trusted payment gateways. Real (production) gateways are used for live payments, while a simulated gateway is used in testing, preventing financial risk during development.
+
+\section{How the system works (at a glance)}
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[
+      node distance=10mm and 16mm,
+      box/.style={draw, rounded corners, align=center, minimum width=28mm, minimum height=8mm},
+      >={Stealth}
+  ]
+    \node[box, fill=gray!10] (user) {Customer};
+    \node[box, fill=blue!10, right=of user] (portal) {Banking Portal};
+    \node[box, fill=orange!15, right=of portal] (gateway) {Payment Gateway};
+    \node[box, fill=purple!10, below=of portal] (monitor) {Monitoring \\ \& Alerts};
+    \draw[->] (user) -- node[above]{Pay} (portal);
+    \draw[->] (portal) -- node[above]{Authorise} (gateway);
+    \draw[->] (gateway) -- node[below]{Webhook event} (portal);
+    \draw[->] (portal) -- (monitor);
+  \end{tikzpicture}
+  \caption{Simplified payment flow.}
+\end{figure}
+
+\section{What makes it secure?}
+\begin{itemize}[leftmargin=*]
+  \item Data-in-transit is encrypted (TLS 1.3); sensitive card data is not stored, only tokens from the gateway.
+  \item Strong authentication for users and administrators; least-privilege access in the cloud.
+  \item Continuous testing and automated checks in the build pipeline before changes go live.
+  \item Monitoring and alerts for success rates, latency, and anomalies, enabling rapid response.
+\end{itemize}
+
+\chapter{Key risks and controls}
+We summarise the primary risks and the controls that mitigate them, using the STRIDE model and PCI DSS 4.0 alignment.
+
+\section{Risks}
+\begin{itemize}[leftmargin=*]
+  \item Fraud and account takeover.
+  \item Data leakage of personal information.
+  \item Service disruption (denial of service) causing failed payments.
+  \item Misconfiguration in cloud resources or access rights.
+\end{itemize}
+
+\section{Controls}
+\begin{itemize}[leftmargin=*]
+  \item Multi-factor authentication for sensitive actions and administrative access.
+  \item Tokenisation and encryption for sensitive data; secrets managed by a cloud key service.
+  \item Rate limiting, autoscaling, and circuit breakers to handle traffic spikes.
+  \item Code scanning, dependency checks, and change approvals in CI/CD.
+  \item Immutable logging and audit trails for investigations and compliance.
+\end{itemize}
+
+\chapter{Compliance and governance}
+The design supports PCI DSS 4.0 by reducing the scope (avoiding storage of card numbers), enforcing secure transmission, and applying strong access controls. Logs, monitoring, and regular reviews support ongoing compliance.
+
+\chapter{Metrics and monitoring}
+We track security and reliability using service-level objectives (SLOs):
+\begin{itemize}[leftmargin=*]
+  \item Payment success rate per gateway with alerts when it dips below threshold.
+  \item Latency (95th and 99th percentiles) for authorisation and webhooks.
+  \item Availability (e.g., 99.9\% monthly); error budget burn rate.
+  \item Fraud indicators (e.g., velocity, chargeback rate) from risk models.
+\end{itemize}
+
+\chapter{Incident response}
+Playbooks guide the response to common scenarios such as payment degradation, webhook failures, or suspected account takeover. Actions include temporary transaction throttling, key rotation, and targeted blocks (e.g., by card BIN) while investigation proceeds.
+
+\chapter{Glossary}
+\begin{description}
+  \item[Gateway] A secure service that processes payments on behalf of merchants and banks.
+  \item[Tokenisation] Replacing sensitive card data with a non-sensitive equivalent (a token) that has limited value if exposed.
+  \item[Webhook] A message that the gateway sends to our system to report events (e.g., payment succeeded).
+  \item[CI/CD] Automated build and deployment pipeline that tests and reviews changes before release.
+\end{description}
+
+\chapter*{References}
+Selected references are retained to maintain academic standards:
+\begin{itemize}
+  \item PCI Security Standards Council, 2022. Payment Card Industry Data Security Standard (v4.0).
+  \item NIST, 2020. Digital Identity Guidelines (SP 800-63B).
+  \item OWASP, 2021. Input Validation Cheat Sheet.
+\end{itemize}
+
+\end{document}

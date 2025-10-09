@@ -1,0 +1,91 @@
+\contentsline {chapter}{\numberline {1}Introduction}{3}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Executive summary}{3}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Scope and assumptions}{3}{section.1.2}%
+\contentsline {chapter}{\numberline {2}Payment Gateways: Real and Simulated}{4}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Architecture overview}{4}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Theoretical Context}{4}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Real Gateways}{5}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Simulated or ``Fake'' Gateways}{5}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Developer implementation: robust integration patterns}{5}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Idempotent charge creation}{5}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Webhook signature verification}{5}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.3}3-D Secure (2.x) and SCA}{6}{subsection.2.5.3}%
+\contentsline {chapter}{\numberline {3}Cryptographic Foundations}{7}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Historical Algorithms (Crypt)}{7}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Contemporary standards (Argon2) and key management}{7}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Emerging protocols (Minima)}{7}{section.3.3}%
+\contentsline {chapter}{\numberline {4}Regex and Input Validation}{8}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Theoretical Background}{8}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Practical application}{8}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Canonicalisation and allowlisting}{8}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}ReDoS-safe regex}{8}{subsection.4.2.2}%
+\contentsline {section}{\numberline {4.3}Alternatives}{9}{section.4.3}%
+\contentsline {chapter}{\numberline {5}Developer Toolchain and DevSecOps}{10}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Postman}{10}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Grafana}{10}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Noggin}{10}{section.5.3}%
+\contentsline {section}{\numberline {5.4}CircleCI and SonarQube}{10}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Reference CI pipeline}{10}{subsection.5.4.1}%
+\contentsline {section}{\numberline {5.5}MobSF and ScoutSuite}{11}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Incident management with Noggin}{11}{section.5.6}%
+\contentsline {section}{\numberline {5.7}Postman and Newman}{11}{section.5.7}%
+\contentsline {chapter}{\numberline {6}Threat model and controls}{13}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Data flow diagram (DFD)}{13}{section.6.1}%
+\contentsline {chapter}{\numberline {7}Literature Review}{14}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Secure payment ecosystems}{14}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Cryptography and password hashing}{14}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Input validation and software assurances}{14}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Monitoring and resilience}{14}{section.7.4}%
+\contentsline {chapter}{\numberline {8}System Architecture and Design}{15}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Component responsibilities}{15}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Sequence of a successful authorisation}{15}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Data model overview}{15}{section.8.3}%
+\contentsline {chapter}{\numberline {9}Secure Payment Portal Documentation}{18}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Overview}{18}{section.9.1}%
+\contentsline {subsection}{\numberline {9.1.1}Key capabilities}{18}{subsection.9.1.1}%
+\contentsline {section}{\numberline {9.2}Requirements}{18}{section.9.2}%
+\contentsline {subsection}{\numberline {9.2.1}System and runtime}{18}{subsection.9.2.1}%
+\contentsline {subsection}{\numberline {9.2.2}Security and compliance}{19}{subsection.9.2.2}%
+\contentsline {section}{\numberline {9.3}Technical specifications}{19}{section.9.3}%
+\contentsline {subsection}{\numberline {9.3.1}Architecture}{19}{subsection.9.3.1}%
+\contentsline {subsection}{\numberline {9.3.2}Public API}{19}{subsection.9.3.2}%
+\contentsline {paragraph}{Create intent}{19}{section*.2}%
+\contentsline {paragraph}{Confirm intent}{19}{section*.3}%
+\contentsline {paragraph}{Webhook endpoint}{20}{section*.4}%
+\contentsline {subsection}{\numberline {9.3.3}Authentication and authorisation}{20}{subsection.9.3.3}%
+\contentsline {subsection}{\numberline {9.3.4}Data model}{20}{subsection.9.3.4}%
+\contentsline {subsection}{\numberline {9.3.5}Security controls}{20}{subsection.9.3.5}%
+\contentsline {subsection}{\numberline {9.3.6}Performance and scalability}{20}{subsection.9.3.6}%
+\contentsline {section}{\numberline {9.4}Setup and configuration}{21}{section.9.4}%
+\contentsline {subsection}{\numberline {9.4.1}Local development (Docker)}{21}{subsection.9.4.1}%
+\contentsline {subsection}{\numberline {9.4.2}Production deployment}{21}{subsection.9.4.2}%
+\contentsline {section}{\numberline {9.5}Using the portal}{21}{section.9.5}%
+\contentsline {subsection}{\numberline {9.5.1}End-to-end payment flow}{21}{subsection.9.5.1}%
+\contentsline {subsection}{\numberline {9.5.2}cURL examples}{21}{subsection.9.5.2}%
+\contentsline {subsection}{\numberline {9.5.3}Monitoring}{22}{subsection.9.5.3}%
+\contentsline {section}{\numberline {9.6}Troubleshooting}{22}{section.9.6}%
+\contentsline {section}{\numberline {9.7}FAQ}{22}{section.9.7}%
+\contentsline {chapter}{\numberline {10}Compliance Mapping to PCI DSS 4.0}{23}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Summary of controls}{23}{section.10.1}%
+\contentsline {chapter}{\numberline {11}Testing and Evaluation}{24}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Functional and security testing}{24}{section.11.1}%
+\contentsline {section}{\numberline {11.2}Performance and resilience}{24}{section.11.2}%
+\contentsline {chapter}{\numberline {12}Fraud Management}{25}{chapter.12}%
+\contentsline {section}{\numberline {12.1}Rule-based controls}{25}{section.12.1}%
+\contentsline {section}{\numberline {12.2}Machine learning augmentation}{25}{section.12.2}%
+\contentsline {chapter}{\numberline {13}Data Protection and Privacy}{26}{chapter.13}%
+\contentsline {section}{\numberline {13.1}Lawful basis and minimisation}{26}{section.13.1}%
+\contentsline {section}{\numberline {13.2}Data subject rights}{26}{section.13.2}%
+\contentsline {chapter}{\numberline {14}Internationalisation and Localisation}{27}{chapter.14}%
+\contentsline {section}{\numberline {14.1}Currency, time zone, and locale}{27}{section.14.1}%
+\contentsline {section}{\numberline {14.2}Regional compliance}{27}{section.14.2}%
+\contentsline {chapter}{\numberline {15}Deployment and Operations}{28}{chapter.15}%
+\contentsline {section}{\numberline {15.1}SRE practices}{28}{section.15.1}%
+\contentsline {section}{\numberline {15.2}Cost and scalability}{28}{section.15.2}%
+\contentsline {chapter}{\numberline {16}Ethical, Legal, and Societal Impact}{29}{chapter.16}%
+\contentsline {section}{\numberline {16.1}Fairness and accessibility}{29}{section.16.1}%
+\contentsline {section}{\numberline {16.2}Transparency and accountability}{29}{section.16.2}%
+\contentsline {section}{\numberline {16.3}Assets and actors}{29}{section.16.3}%
+\contentsline {section}{\numberline {16.4}Attack surface}{29}{section.16.4}%
+\contentsline {section}{\numberline {16.5}STRIDE mapping and mitigations}{29}{section.16.5}%
+\contentsline {chapter}{\numberline {17}Conclusion}{30}{chapter.17}%

@@ -1,0 +1,27 @@
+# Railway configuration for Secure Payments Portal
+# This project uses a single service built from a Dockerfile that:
+#  - Builds and runs the Node API on port 3000 inside the container
+#  - Builds the React client and serves it via Nginx
+#  - Exposes the app on $PORT (provided by Railway)
+#
+# Notes:
+#  - Attach a PostgreSQL database in Railway. DATABASE_URL will be injected automatically.
+#  - Set JWT_SECRET in the service variables.
+#  - Set CORS_ORIGIN to your Railway domain (e.g., https://<service>.up.railway.app).
+#
+# If your Railway dashboard does not pick up this file automatically,
+# select "Dockerfile" as the deployment method and point it to infra/Dockerfile.railway.
+
+[build]
+# Use the Dockerfile we provide for Railway
+builder = "DOCKERFILE"
+dockerfilePath = "infra/Dockerfile.railway"
+
+[deploy]
+# Dockerfile sets the start command; Railway will expose $PORT
+restartPolicyType = "ON_FAILURE"
+healthcheckPath = "/health"
+
+# Service-level metadata (optional; Railway may infer a single service)
+[service]
+name = "web"

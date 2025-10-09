@@ -21,9 +21,8 @@ jobs:
           docker compose build
           docker compose up -d
           sleep 10
-      - run: |
-          docker run --network infra_default -v $(pwd)/infra:/zap/wrk owasp/zap2docker-stable \
-            zap-baseline.py -t https://web -I -g zap.ignore -m 3 || true
+    - run: |
+      docker run --network infra_default -v $(pwd)/infra:/zap/wrk owasp/zap2docker-stable zap-baseline.py -t https://web -I -g zap.ignore -m 3 || true
       - run:
           name: Sonar scan (optional)
           command: |

@@ -52,15 +52,6 @@ export const enforceHttps: RequestHandler = (req: Request, res: Response, next: 
 
 export const permissionsPolicy: RequestHandler = (_req: Request, res: Response, next: NextFunction) => {
   // Minimal, restrictive Permissions-Policy
-  res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=(), fullscreen=(), autoplay=()');
+  res.setHeader('Permissions-Policy', "geolocation=(), microphone=(), camera=(), payment=()" );
   next();
 };
-
-// Targeted limiter for login route to reduce brute force attempts
-export const loginRateLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 10,
-  standardHeaders: true,
-  legacyHeaders: false,
-  keyGenerator: (req: any) => `${req.ip}:${(req.body && req.body.username) || ''}`,
-});

@@ -5,8 +5,6 @@ const client_1 = require("@prisma/client");
 const bcrypt_1 = require("../utils/bcrypt");
 const jwt_1 = require("../utils/jwt");
 const inputValidator_1 = require("../middleware/inputValidator");
-const security_1 = require("../middleware/security");
-const logging_1 = require("../middleware/logging");
 const prisma = new client_1.PrismaClient();
 const router = (0, express_1.Router)();
 function refreshCookieOptions() {
@@ -18,7 +16,7 @@ function refreshCookieOptions() {
         maxAge: 7 * 24 * 60 * 60 * 1000
     };
 }
-router.post('/login', security_1.loginRateLimiter, inputValidator_1.validateLogin, async (req, res) => {
+router.post('/login', inputValidator_1.validateLogin, async (req, res) => {
     const { username, password } = req.body;
     const user = await prisma.user.findUnique({ where: { username } });
     if (!user)
@@ -31,7 +29,6 @@ router.post('/login', security_1.loginRateLimiter, inputValidator_1.validateLogi
     const jti = (0, jwt_1.generateJti)();
     const refresh = (0, jwt_1.signRefreshToken)({ sub: String(user.id), role: user.role, jti, ...context }, '7d');
     res.cookie('refresh_token', refresh, refreshCookieOptions());
-    logging_1.logger.info({ event: 'login', userId: user.id, username: user.username, ip: req.ip }, 'user login');
     res.json({ accessToken: access });
 });
 router.post('/refresh', async (req, res) => {
@@ -55,7 +52,6 @@ router.post('/refresh', async (req, res) => {
 });
 router.post('/logout', (req, res) => {
     res.clearCookie('refresh_token', { path: '/api/auth/refresh' });
-    logging_1.logger.info({ event: 'logout', ip: req.ip, ua: req.headers['user-agent'] }, 'user logout');
     res.status(204).send();
 });
 exports.default = router;

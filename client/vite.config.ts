@@ -9,5 +9,8 @@ export default defineConfig({
   },
   build: {
     sourcemap: true
+  },
+  css: {
+    postcss: './postcss.config.cjs'
   }
 });

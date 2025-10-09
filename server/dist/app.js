@@ -11,7 +11,6 @@ const logging_1 = require("./middleware/logging");
 const health_1 = __importDefault(require("./routes/health"));
 const auth_1 = __importDefault(require("./routes/auth"));
 const payments_1 = __importDefault(require("./routes/payments"));
-const errors_1 = require("./middleware/errors");
 const app = (0, express_1.default)();
 app.set('trust proxy', 1);
 app.use(logging_1.requestId);
@@ -28,6 +27,4 @@ app.use((0, cookie_parser_1.default)());
 app.use('/', health_1.default);
 app.use('/api/auth', auth_1.default);
 app.use('/api/payments', payments_1.default);
-// Final error handler
-app.use(errors_1.errorHandler);
 exports.default = app;

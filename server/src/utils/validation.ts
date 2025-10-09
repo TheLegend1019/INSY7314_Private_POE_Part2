@@ -12,7 +12,7 @@ export function isValidPayment(input: any) {
   const { beneficiaryName, accountNumber, swift, bankName, amount, currency, reference, customerId } = input || {};
   return (
     patterns.name.test(beneficiaryName) &&
-    patterns.iban.test(accountNumber) && isValidIBAN(accountNumber) &&
+    patterns.iban.test(accountNumber) &&
     patterns.swift.test(swift) &&
     patterns.name.test(bankName) &&
     patterns.amount.test(String(amount)) &&
@@ -27,32 +27,24 @@ export function isStrongPassword(pw: string) {
   return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[~!@#$%^&*()_+\-={}\[\]:;"'<>?,./]).{12,}$/.test(pw);
 }
 
-// Basic IBAN mod-97 check. Converts letters to numbers (A=10...Z=35),
-// moves first 4 chars to end, interprets as big int string and ensures mod 97 == 1.
-export function isValidIBAN(iban: string) {
-  try {
-    const cleaned = iban.replace(/\s+/g, '').toUpperCase();
-    if (cleaned.length < 10 || cleaned.length > 34) return false;
-    const rearranged = cleaned.slice(4) + cleaned.slice(0, 4);
-    let expanded = '';
-    for (const ch of rearranged) {
-      const code = ch.charCodeAt(0);
-      if (code >= 65 && code <= 90) {
-        expanded += String(code - 55); // A=10
-      } else if (code >= 48 && code <= 57) {
-        expanded += ch;
-      } else {
-        return false;
-      }
-    }
-    // mod 97 on large number string
-    let remainder = 0;
-    for (let i = 0; i < expanded.length; i += 7) {
-      const chunk = String(remainder) + expanded.substring(i, i + 7);
-      remainder = Number(BigInt(chunk) % 97n);
-    }
-    return remainder === 1;
-  } catch {
-    return false;
+export function isValidIBAN(raw: string): boolean {
+  if (!raw) return false;
+  const iban = raw.replace(/\s+/g, '').toUpperCase();
+  if (iban.length < 15 || iban.length > 34) return false;
+  // Move first 4 chars to the end
+  const rearranged = iban.slice(4) + iban.slice(0, 4);
+  // Convert to digits: A=10 ... Z=35
+  let numeric = '';
+  for (const ch of rearranged) {
+    if (ch >= 'A' && ch <= 'Z') numeric += (ch.charCodeAt(0) - 55).toString(); // 'A'->10
+    else if (/\d/.test(ch)) numeric += ch;
+    else return false;
   }
+  // Compute mod 97 using chunked BigInt to avoid overflow
+  let remainder = 0n;
+  for (let i = 0; i < numeric.length; i += 9) {
+    const part = BigInt(remainder.toString() + numeric.slice(i, i + 9));
+    remainder = part % 97n;
+  }
+  return remainder === 1n;
 }

@@ -3,7 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.loginRateLimiter = exports.permissionsPolicy = exports.enforceHttps = exports.slowDowner = exports.rateLimiter = exports.hppMiddleware = exports.helmetMiddleware = exports.corsMiddleware = void 0;
+exports.permissionsPolicy = exports.enforceHttps = exports.slowDowner = exports.rateLimiter = exports.hppMiddleware = exports.helmetMiddleware = exports.corsMiddleware = void 0;
 const helmet_1 = __importDefault(require("helmet"));
 const hpp_1 = __importDefault(require("hpp"));
 const express_rate_limit_1 = __importDefault(require("express-rate-limit"));
@@ -53,15 +53,7 @@ const enforceHttps = (req, res, next) => {
 exports.enforceHttps = enforceHttps;
 const permissionsPolicy = (_req, res, next) => {
     // Minimal, restrictive Permissions-Policy
-    res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=(), fullscreen=(), autoplay=()');
+    res.setHeader('Permissions-Policy', "geolocation=(), microphone=(), camera=(), payment=()");
     next();
 };
 exports.permissionsPolicy = permissionsPolicy;
-// Targeted limiter for login route to reduce brute force attempts
-exports.loginRateLimiter = (0, express_rate_limit_1.default)({
-    windowMs: 15 * 60 * 1000,
-    max: 10,
-    standardHeaders: true,
-    legacyHeaders: false,
-    keyGenerator: (req) => `${req.ip}:${(req.body && req.body.username) || ''}`,
-});
